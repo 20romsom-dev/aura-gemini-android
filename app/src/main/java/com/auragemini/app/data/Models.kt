@@ -59,7 +59,7 @@ data class AppSettings(
         get() = customModelId.trim().ifEmpty { selectedChatModel }
 
     companion object {
-        const val DEFAULT_CHAT_MODEL = "gemini-2.5-flash"
+        const val DEFAULT_CHAT_MODEL = "gemini-flash-latest"
         const val DEFAULT_IMAGE_MODEL = "gemini-2.0-flash-preview-image-generation"
         const val DEFAULT_SYSTEM_INSTRUCTION =
             "You are Aura Gemini, an intelligent, helpful, and creative AI assistant. " +
@@ -67,28 +67,46 @@ data class AppSettings(
 
         val CHAT_MODELS = listOf(
             GeminiModelOption(
+                id = "gemini-flash-latest",
+                displayName = "Gemini Flash Latest",
+                badge = "Latest",
+                description = "Always points to the newest Gemini Flash release."
+            ),
+            GeminiModelOption(
+                id = "gemini-3.8-flash",
+                displayName = "Gemini 3.8 Flash",
+                badge = "3.8",
+                description = "Next-gen high-speed multimodal reasoning & vision."
+            ),
+            GeminiModelOption(
+                id = "gemini-3.7-flash",
+                displayName = "Gemini 3.7 Flash",
+                badge = "3.7",
+                description = "Fast, accurate responses with strong coding & vision."
+            ),
+            GeminiModelOption(
+                id = "gemini-3.6-flash",
+                displayName = "Gemini 3.6 Flash",
+                badge = "3.6",
+                description = "Balanced speed and intelligence for daily chats."
+            ),
+            GeminiModelOption(
+                id = "gemini-3.5-flash",
+                displayName = "Gemini 3.5 Flash",
+                badge = "3.5",
+                description = "Responsive multimodal assistant for text & images."
+            ),
+            GeminiModelOption(
                 id = "gemini-2.5-flash",
                 displayName = "Gemini 2.5 Flash",
-                badge = "Fast & Smart",
-                description = "Best balance of speed, reasoning, and vision analysis."
+                badge = "Stable",
+                description = "Proven balance of speed, reasoning, and vision analysis."
             ),
             GeminiModelOption(
                 id = "gemini-2.5-pro",
                 displayName = "Gemini 2.5 Pro",
                 badge = "Flagship",
                 description = "Deep reasoning, coding, and complex multimodal analysis."
-            ),
-            GeminiModelOption(
-                id = "gemini-2.0-flash",
-                displayName = "Gemini 2.0 Flash",
-                badge = "Classic",
-                description = "Reliable, ultra-responsive everyday multimodal assistant."
-            ),
-            GeminiModelOption(
-                id = "gemini-2.0-flash-lite",
-                displayName = "Gemini 2.0 Flash-Lite",
-                badge = "Lightweight",
-                description = "Lowest latency for quick answers and summaries."
             )
         )
 
