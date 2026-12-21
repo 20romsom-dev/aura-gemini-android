@@ -167,7 +167,7 @@ class GeminiApiClient {
             .post(requestBodyJson.toString().toRequestBody(jsonMediaType))
             .build()
 
-        client.newCall(request).execute().use { response ->
+        return client.newCall(request).execute().use { response ->
             val bodyStr = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
                 throw IllegalStateException(extractErrorMessage(bodyStr, response.code))
@@ -223,7 +223,7 @@ class GeminiApiClient {
             .post(requestBodyJson.toString().toRequestBody(jsonMediaType))
             .build()
 
-        client.newCall(request).execute().use { response ->
+        return client.newCall(request).execute().use { response ->
             val bodyStr = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
                 throw IllegalStateException(extractErrorMessage(bodyStr, response.code))
